@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BiblioEmprunt</string>
+
+    <!-- Navigation -->
+    <string name="nav_catalog">Catalogue</string>
+    <string name="nav_loans">Emprunts</string>
+    <string name="nav_profiles">Profils</string>
+    <string name="back">Retour</string>
+    <string name="cancel">Annuler</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="retry">Réessayer</string>
+    <string name="error_network">Impossible de charger les données. Vérifiez votre connexion.</string>
+
+    <!-- Catalogue -->
+    <string name="search_hint">Rechercher un livre ou un auteur</string>
+    <string name="catalog_empty">Aucun livre trouvé.</string>
+
+    <!-- Détail d\'un livre -->
+    <string name="book_details">Détails du livre</string>
+    <string name="book_borrow">Emprunter</string>
+    <string name="book_already_borrowed">Déjà emprunté</string>
+    <string name="book_pages">%1$d pages</string>
+    <string name="book_published">Publié : %1$s</string>
+    <string name="borrow_dialog_title">Qui emprunte ce livre ?</string>
+    <string name="borrow_confirm">Confirmer</string>
+    <string name="no_profile_title">Aucun profil</string>
+    <string name="no_profile_message">Créez d\'abord un profil pour pouvoir emprunter un livre.</string>
+    <string name="create_profile">Créer un profil</string>
+    <string name="borrow_success">Livre emprunté ! Retour prévu dans 14 jours.</string>
+    <string name="borrow_already">Ce livre est déjà emprunté.</string>
+    <string name="borrow_error">L\'emprunt a échoué. Réessayez.</string>
+
+    <!-- Emprunts -->
+    <string name="loans_empty">Aucun emprunt pour le moment.</string>
+    <string name="loan_borrowed_by">Emprunté par %1$s</string>
+    <string name="loan_due">À rendre le %1$s</string>
+    <string name="loan_returned">Rendu</string>
+    <string name="loan_overdue">En retard</string>
+    <string name="loan_return">Rendre</string>
+
+    <!-- Profils -->
+    <string name="profiles_empty">Aucun profil. Appuyez sur + pour en créer un.</string>
+    <string name="profile_add">Ajouter un profil</string>
+    <string name="profile_new">Nouveau profil</string>
+    <string name="profile_edit">Modifier le profil</string>
+    <string name="profile_edit_named">Modifier %1$s</string>
+    <string name="profile_delete_named">Supprimer %1$s</string>
+    <string name="profile_name">Nom</string>
+    <string name="profile_role">Rôle</string>
+    <string name="profile_photo_choose">Choisir une photo</string>
+    <string name="profile_photo_change">Changer la photo</string>
+    <string name="profile_photo_remove">Retirer la photo</string>
+    <string name="profile_delete_title">Supprimer ce profil ?</string>
+    <string name="profile_delete_message">Les emprunts de %1$s seront aussi supprimés.</string>
+
+    <!-- Rôles -->
+    <string name="role_reader">Lecteur</string>
+    <string name="role_librarian">Bibliothécaire</string>
+    <string name="role_admin">Administrateur</string>
+</resources>
