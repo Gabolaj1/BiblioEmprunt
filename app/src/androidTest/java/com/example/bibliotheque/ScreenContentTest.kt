@@ -14,6 +14,7 @@ import com.example.bibliotheque.data.Role
 import com.example.bibliotheque.data.local.LoanEntity
 import com.example.bibliotheque.data.local.LoanWithBorrower
 import com.example.bibliotheque.data.local.ProfileEntity
+import com.example.bibliotheque.ui.catalog.BookSortOrder
 import com.example.bibliotheque.ui.catalog.CatalogContent
 import com.example.bibliotheque.ui.catalog.CatalogState
 import com.example.bibliotheque.ui.components.BookCard
@@ -67,7 +68,7 @@ class ScreenContentTest {
     fun catalog_successState_listsBooks() {
         composeTestRule.setContent {
             BibliothequeTheme {
-                CatalogContent("", CatalogState.Success(listOf(dune)), {}, {}, {})
+                CatalogContent("", CatalogState.Success(listOf(dune)), BookSortOrder.TITLE, {}, {}, {}, {}, {})
             }
         }
 
@@ -79,7 +80,7 @@ class ScreenContentTest {
         var retried = false
         composeTestRule.setContent {
             BibliothequeTheme {
-                CatalogContent("", CatalogState.Error, {}, { retried = true }, {})
+                CatalogContent("", CatalogState.Error, BookSortOrder.TITLE, {}, {}, { retried = true }, {}, {})
             }
         }
 
@@ -92,7 +93,7 @@ class ScreenContentTest {
     fun catalog_emptyResult_showsEmptyMessage() {
         composeTestRule.setContent {
             BibliothequeTheme {
-                CatalogContent("zzz", CatalogState.Success(emptyList()), {}, {}, {})
+                CatalogContent("zzz", CatalogState.Success(emptyList()), BookSortOrder.TITLE, {}, {}, {}, {}, {})
             }
         }
 
@@ -153,7 +154,7 @@ class ScreenContentTest {
         composeTestRule.setContent {
             BibliothequeTheme {
                 ProfilesContent(
-                    profiles = listOf(ProfileEntity(1, "Alice", null, Role.ADMIN.name)),
+                    profiles = listOf(ProfileEntity(1, "Alice", "12345", null, Role.ADMIN.name)),
                     onAdd = {},
                     onEdit = {},
                     onDelete = {}
@@ -171,7 +172,7 @@ class ScreenContentTest {
         composeTestRule.setContent {
             BibliothequeTheme {
                 ProfilesContent(
-                    profiles = listOf(ProfileEntity(7, "Alice", null, Role.LECTEUR.name)),
+                    profiles = listOf(ProfileEntity(7, "Alice", "12345", null, Role.LECTEUR.name)),
                     onAdd = {},
                     onEdit = { editedId = it },
                     onDelete = {}
@@ -186,7 +187,7 @@ class ScreenContentTest {
     @Test
     fun profiles_deleteAsksForConfirmation() {
         var deleted: ProfileEntity? = null
-        val alice = ProfileEntity(1, "Alice", null, Role.LECTEUR.name)
+        val alice = ProfileEntity(1, "Alice", "12345", null, Role.LECTEUR.name)
         composeTestRule.setContent {
             BibliothequeTheme {
                 ProfilesContent(listOf(alice), onAdd = {}, onEdit = {}, onDelete = { deleted = it })
@@ -215,7 +216,7 @@ class ScreenContentTest {
     fun profileForm_saveDisabledWhileNameBlank() {
         composeTestRule.setContent {
             BibliothequeTheme {
-                ProfileFormContent(ProfileFormState(), {}, {}, {}, {}, {}, {})
+                ProfileFormContent(ProfileFormState(), {}, {}, {}, {}, {}, {}, {})
             }
         }
 
@@ -226,7 +227,7 @@ class ScreenContentTest {
     fun profileForm_saveEnabledWhenNameFilled() {
         composeTestRule.setContent {
             BibliothequeTheme {
-                ProfileFormContent(ProfileFormState(name = "Léa"), {}, {}, {}, {}, {}, {})
+                ProfileFormContent(ProfileFormState(name = "Léa"), {}, {}, {}, {}, {}, {}, {})
             }
         }
 
@@ -238,7 +239,7 @@ class ScreenContentTest {
         var chosen: Role? = null
         composeTestRule.setContent {
             BibliothequeTheme {
-                ProfileFormContent(ProfileFormState(name = "Léa"), {}, { chosen = it }, {}, {}, {}, {})
+                ProfileFormContent(ProfileFormState(name = "Léa"), {}, {}, { chosen = it }, {}, {}, {}, {})
             }
         }
 
@@ -253,7 +254,7 @@ class ScreenContentTest {
         var typed = ""
         composeTestRule.setContent {
             BibliothequeTheme {
-                ProfileFormContent(ProfileFormState(), { typed = it }, {}, {}, {}, {}, {})
+                ProfileFormContent(ProfileFormState(), { typed = it }, {}, {}, {}, {}, {}, {})
             }
         }
 
@@ -265,7 +266,7 @@ class ScreenContentTest {
     fun profileForm_editMode_showsEditTitle() {
         composeTestRule.setContent {
             BibliothequeTheme {
-                ProfileFormContent(ProfileFormState(name = "Léa", isEdit = true), {}, {}, {}, {}, {}, {})
+                ProfileFormContent(ProfileFormState(name = "Léa", isEdit = true), {}, {}, {}, {}, {}, {}, {})
             }
         }
 

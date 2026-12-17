@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.testing.TestNavHostController
 import androidx.test.platform.app.InstrumentationRegistry
+import com.example.bibliotheque.ui.auth.UserSession
 import com.example.bibliotheque.ui.navigation.BiblioApp
 import com.example.bibliotheque.ui.navigation.Routes
 import com.example.bibliotheque.ui.theme.BibliothequeTheme
@@ -32,6 +33,9 @@ class NavigationTest {
 
     @Before
     fun setUp() {
+        // S'assurer qu'on est connecté en Admin pour afficher tous les onglets dans le test
+        UserSession.loginAsAdmin("Admin")
+
         composeTestRule.setContent {
             BibliothequeTheme {
                 navController = TestNavHostController(LocalContext.current).apply {

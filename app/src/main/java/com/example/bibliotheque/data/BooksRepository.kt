@@ -204,6 +204,7 @@ fun VolumeDto.toBook(): Book = Book(
  * Nettoie une chaîne HTML venant de l'API (balises <br>, balises HTML et entités comme &amp; ou &quot;)
  * afin d'afficher un texte brut propre dans Compose.
  */
+
 private fun String.stripHtml(): String =
     replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
         .replace(Regex("<[^>]*>"), " ")
